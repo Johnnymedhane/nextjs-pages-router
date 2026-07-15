@@ -1,0 +1,29 @@
+import { useRouter } from "next/router";
+import Head from "next/head";
+import CabinView from "@/components/CabinView";
+import { getCabin } from "@/lib/data-service";
+// Dynamically generated (SSR)
+export async function getServerSideProps({ params }) {
+  const cabin = await getCabin(params.cabinId);
+  return {
+    props: { cabin },
+  };
+}
+
+function Cabin({ cabin }) {
+  // const router = useRouter();
+  // const { cabinId } = router.query; // Access cabinId from query
+
+  return (
+    <>
+      <Head>
+        <title>Cabin {cabin.name} // The Wild Oasis</title>
+      </Head>
+      <div className="max-w-6xl mx-auto mt-8">
+        <CabinView cabin={cabin} />
+      </div>
+    </>
+  );
+}
+
+export default Cabin;
